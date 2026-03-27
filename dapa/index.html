@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+
+    .container {
+      margin-top: 100px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    img {
+      width: 250px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    .flower {
+      font-size: 50px;
+      animation: fall 3s linear infinite;
+      position: absolute;
+      top: -50px;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="startText">Hai sayangg ❤️</h1>
+  <button onclick="start()">Klik aku</button>
+
+  <div id="message" class="hidden">
+    <p>Aku ada sesuatu buat kamu...</p>
+  </div>
+
+  <div id="questionBox" class="hidden">
+    <p>Pertanyaan dulu 😏</p>
+    <p id="question">Siapa nama pacar kamu yang lucu?</p>
+    <input type="text" id="answer" placeholder="jawab di sini">
+    <br>
+    <button onclick="checkAnswer()">Kirim</button>
+  </div>
+
+  <div id="photoBox" class="hidden">
+    <h2>Kamu bener 💖</h2>
+    <img src="haha.jpeg" alt="foto">
+    <p>Mau lanjut?</p>
+    <button onclick="next(true)">Mau</button>
+    <button onclick="next(false)">Gak</button>
+  </div>
+
+  <div id="flowerBox" class="hidden">
+    <h2>Ini buat kamu 🌸</h2>
+    <p>sayang tau gak?kalau yang klik link ini mirip bulu babi</p>
+    <p>tapi kalau yang buat kaya bidadari</p>
+    <p>walau kamu tampilan kaya penjahat, tingkah laku kaya monyet, tapi aku tetep suka kamu kok</p>
+    <p>walau seisi dunia bilang kamu jambret, aku percaya sih.</p>
+    <p>soalnya kamu jambret hatiku sihh</p>
+    <p>awww omigat hihhiihiiiihoi</p>
+    <p>salting gak? kalau salting serahkan nafasmu</p>
+    <p>biar jadi separuh nafasku</p>
+  </div>
+
+  <div id="end" class="hidden">
+    <h2>Selesai 💖</h2>
+  </div>
+</div>
+
+<script>
+function start() {
+  document.getElementById("message").classList.remove("hidden");
+  setTimeout(() => {
+    document.getElementById("questionBox").classList.remove("hidden");
+  }, 1000);
+}
+
+function checkAnswer() {
+  const answer = document.getElementById("answer").value.toLowerCase();
+
+  if (answer === "nevia") { // GANTI NAMA KAMU
+    document.getElementById("questionBox").classList.add("hidden");
+    document.getElementById("photoBox").classList.remove("hidden");
+  } else {
+    alert("Salah 😝 coba lagi!");
+  }
+}
+
+function next(choice) {
+  document.getElementById("photoBox").classList.add("hidden");
+
+  if (choice) {
+    document.getElementById("flowerBox").classList.remove("hidden");
+    createFlowers();
+
+    setTimeout(() => {
+      document.getElementById("end").classList.remove("hidden");
+    }, 3000);
+  } else {
+    alert("Yah 😢 tapi aku tetap sayang kamu");
+  }
+}
+
+function createFlowers() {
+  for (let i = 0; i < 20; i++) {
+    let flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(flower);
+  }
+}
+</script>
+
+</body>
+</html>
